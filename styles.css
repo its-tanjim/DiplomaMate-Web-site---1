@@ -127,7 +127,7 @@ div[id$="-modal"] {
 
 /* Brand Logo Styling */
 .navbar-brand-logo {
-  height: 44px;
+  height: 52px;
   width: auto;
   max-width: 190px;
   object-fit: contain;
@@ -137,7 +137,7 @@ div[id$="-modal"] {
 
 @media (min-width: 640px) {
   .navbar-brand-logo {
-    height: 52px;
+    height: 60px;
     max-width: 230px;
   }
 }
@@ -847,33 +847,79 @@ a:focus-visible {
 
 /* Header and footer brand surfaces */
 header.sticky {
-  background: var(--color-navy) !important;
-  border-bottom-color: var(--color-navy) !important;
+  background: var(--color-card) !important;
+  border-bottom-color: var(--color-border) !important;
 }
-header.sticky a,
-header.sticky button { color: #FFFFFF; }
-header.sticky .border-l { border-left-color: rgba(255, 255, 255, 0.22) !important; }
-header.sticky [class*="text-slate-"] {
+header.sticky .border-l {
+  border-left-color: var(--color-border) !important;
+}
+header.sticky .navbar-brand-logo {
+  max-width: 190px;
+}
+header.sticky > .max-w-7xl > div > a > div [class*="text-slate-"] {
+  color: var(--color-text-secondary) !important;
+}
+header.sticky nav a {
+  position: relative;
+  color: var(--color-navy) !important;
+}
+header.sticky nav a [data-lucide] {
+  color: var(--color-blue) !important;
+}
+header.sticky nav a:hover,
+header.sticky nav a:focus-visible,
+header.sticky nav a:active,
+header.sticky nav a[aria-current="page"] {
+  background: #EFF6FF !important;
+  color: var(--color-blue) !important;
+}
+header.sticky nav a::after {
+  position: absolute;
+  right: 0.625rem;
+  bottom: 0.3rem;
+  left: 0.625rem;
+  height: 2px;
+  background: var(--color-orange);
+  border-radius: 9999px;
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.65);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+header.sticky nav a:hover::after,
+header.sticky nav a:focus-visible::after,
+header.sticky nav a[aria-current="page"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+header.sticky nav a:focus-visible {
+  outline-offset: 3px;
+}
+header.sticky a.hidden.sm\:inline-flex {
+  background: var(--color-orange) !important;
   color: #FFFFFF !important;
 }
-header.sticky .bg-blue-50 {
-  background: rgba(37, 99, 235, 0.18) !important;
-  color: #FFFFFF !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
+header.sticky a.hidden.sm\:inline-flex:hover {
+  background: #EA580C !important;
 }
 header.sticky #mobile-menu-btn {
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: #FFFFFF !important;
+  background: var(--color-bg) !important;
+  color: var(--color-navy) !important;
+}
+header.sticky #mobile-menu-btn:hover {
+  background: #EFF6FF !important;
+  color: var(--color-blue) !important;
 }
 #mobile-nav-menu {
-  background: var(--color-navy) !important;
-  border-top-color: rgba(255, 255, 255, 0.16) !important;
+  background: var(--color-card) !important;
+  border-top-color: var(--color-border) !important;
 }
 #mobile-nav-menu a {
-  color: #FFFFFF !important;
+  color: var(--color-navy) !important;
 }
 #mobile-nav-menu a:hover {
-  background: var(--color-blue) !important;
+  background: #EFF6FF !important;
+  color: var(--color-blue) !important;
 }
 
 footer.bg-\[\#12355B\] {
