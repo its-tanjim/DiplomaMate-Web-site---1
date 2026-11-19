@@ -349,6 +349,49 @@ body {
 .grade-pill-d     { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
 .grade-pill-f     { background: #ffe4e6; color: #be123c; border: 1px solid #f43f5e; }
 
+/* ==========================================================================
+   Collapsible Syllabus Accordion Styles
+   ========================================================================== */
+.accordion-content-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.accordion-content-wrapper.is-expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.accordion-content-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Chevron rotation */
+.rotate-chevron-expanded {
+  transform: rotate(180deg);
+}
+
+/* Compact technology card styling */
+.tech-card-compact {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.tech-card-compact:hover {
+  border-color: #93c5fd;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(29, 78, 216, 0.09);
+}
+
 /* Toast Notifications */
 .toast-msg {
   animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
