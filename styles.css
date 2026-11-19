@@ -7,18 +7,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap');
 
 :root {
-  --primary-navy: #0f2744;
-  --primary-blue: #1d4ed8;
-  --primary-blue-hover: #1e40af;
-  --accent-emerald: #059669;
-  --accent-emerald-light: #ecfdf5;
-  --bg-page: #f8fafc;
-  --bg-card: #ffffff;
-  --border-light: #e2e8f0;
-  --border-subtle: #cbd5e1;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --text-subtle: #94a3b8;
+  --color-navy: #12355B;
+  --color-blue: #2563EB;
+  --color-orange: #F97316;
+  --color-green: #16A34A;
+  --color-green-light: #DCFCE7;
+  --color-bg: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-text: #172033;
+  --color-text-secondary: #64748B;
+  --color-border: #E2E8F0;
+
+  --primary-navy: var(--color-navy);
+  --primary-blue: var(--color-blue);
+  --primary-blue-hover: #1D4ED8;
+  --accent-emerald: var(--color-green);
+  --accent-emerald-light: var(--color-green-light);
+  --bg-page: var(--color-bg);
+  --bg-card: var(--color-card);
+  --border-light: var(--color-border);
+  --border-subtle: var(--color-border);
+  --text-main: var(--color-text);
+  --text-muted: var(--color-text-secondary);
+  --text-subtle: #94A3B8;
 }
 
 * {
@@ -26,7 +37,7 @@
   margin: 0;
   padding: 0;
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 #f8fafc;
+  scrollbar-color: var(--color-border) var(--color-bg);
 }
 
 body {
@@ -648,3 +659,283 @@ div[id$="-modal"] {
     transform: none !important;
   }
 }
+
+/* ==========================================================
+   DiplomaMate academic color system
+   Exact palette applied consistently across Tailwind utility
+   markup and custom components.
+   ========================================================== */
+
+body {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text) !important;
+}
+
+::selection {
+  background: var(--color-blue);
+  color: #FFFFFF;
+}
+
+/* Neutral text hierarchy */
+.text-slate-900,
+.text-slate-800,
+.text-slate-900\/95 { color: var(--color-text) !important; }
+.text-slate-700,
+.text-slate-600 { color: var(--color-text-secondary) !important; }
+.text-slate-500,
+.text-slate-400,
+.text-slate-300 { color: var(--color-text-secondary) !important; }
+
+/* Neutral surfaces and borders */
+.bg-white,
+.bg-slate-50\/60,
+.bg-slate-50\/50 { background-color: var(--color-card) !important; }
+.bg-slate-50,
+.bg-slate-100 { background-color: var(--color-bg) !important; }
+.bg-slate-200 { background-color: var(--color-border) !important; }
+.bg-slate-900,
+.bg-slate-900\/40,
+.bg-slate-900\/50,
+.bg-slate-900\/90 { background-color: var(--color-navy) !important; }
+.border-slate-200,
+.border-slate-300,
+.border-slate-100,
+.divide-slate-200,
+.divide-slate-100 { border-color: var(--color-border) !important; }
+.border-slate-800,
+.border-slate-700 { border-color: var(--color-navy) !important; }
+
+/* Main brand and navigation */
+.bg-\[\#0f2744\],
+.bg-slate-950 { background-color: var(--color-navy) !important; }
+.bg-white\/95 { background-color: rgba(255, 255, 255, 0.96) !important; }
+.text-blue-900,
+.text-blue-800,
+.text-blue-700 { color: var(--color-navy) !important; }
+.text-blue-600,
+.text-blue-500,
+.text-blue-300 { color: var(--color-blue) !important; }
+
+.bg-blue-600,
+.bg-blue-500 { background-color: var(--color-blue) !important; }
+.hover\:bg-blue-700:hover,
+.hover\:bg-blue-600:hover { background-color: #1D4ED8 !important; }
+.bg-blue-50,
+.bg-blue-100 { background-color: #EFF6FF !important; }
+.border-blue-200,
+.border-blue-100,
+.border-blue-400\/30 { border-color: #BFDBFE !important; }
+.focus\:border-blue-600:focus,
+.focus\:ring-blue-500:focus { border-color: var(--color-blue) !important; }
+.focus\:ring-blue-500:focus { --tw-ring-color: var(--color-blue) !important; }
+
+/* Orange highlights and call to action */
+.text-orange-700,
+.text-orange-800,
+.text-amber-800,
+.text-amber-700 { color: #C2410C !important; }
+.bg-orange-100,
+.bg-orange-50,
+.bg-amber-100,
+.bg-amber-50 { background-color: #FFF7ED !important; }
+.border-orange-200,
+.border-orange-100,
+.border-amber-400,
+.border-amber-200 { border-color: var(--color-orange) !important; }
+
+/* Success and result states */
+.text-emerald-700,
+.text-emerald-600,
+.text-emerald-500,
+.text-emerald-300,
+.text-green-700,
+.text-green-600 { color: var(--color-green) !important; }
+.bg-emerald-50,
+.bg-emerald-100,
+.bg-green-50,
+.bg-green-100 { background-color: var(--color-green-light) !important; }
+.bg-emerald-600,
+.bg-emerald-500,
+.bg-emerald-700,
+.bg-green-600 { background-color: var(--color-green) !important; }
+.hover\:bg-emerald-700:hover,
+.hover\:bg-green-700:hover { background-color: #15803D !important; }
+.border-emerald-200,
+.border-emerald-100,
+.border-emerald-400\/40,
+.border-green-200 { border-color: #86EFAC !important; }
+
+/* Existing warning/error states keep clear semantic colors */
+.text-amber-600 { color: var(--color-orange) !important; }
+.bg-amber-50 { background-color: #FFF7ED !important; }
+.text-purple-700 { color: var(--color-navy) !important; }
+.bg-purple-100,
+.bg-purple-50 { background-color: #EFF6FF !important; }
+.border-purple-400 { border-color: var(--color-blue) !important; }
+.text-rose-700,
+.text-rose-600,
+.text-red-700,
+.text-red-600 { color: #BE123C !important; }
+.bg-rose-50,
+.bg-red-50 { background-color: #FFF1F2 !important; }
+.bg-rose-600,
+.bg-red-600 { background-color: #E11D48 !important; }
+.border-rose-200,
+.border-red-200 { border-color: #FDA4AF !important; }
+
+/* Cards, controls and academic surfaces */
+.edu-card,
+.edu-card-interactive,
+.tech-card-compact {
+  background: var(--color-card);
+  border-color: var(--color-border);
+  box-shadow: 0 1px 3px rgba(18, 53, 91, 0.05);
+}
+.edu-card:hover,
+.edu-card-interactive:hover,
+.tech-card-compact:hover {
+  border-color: #93C5FD;
+  box-shadow: 0 8px 20px -6px rgba(18, 53, 91, 0.12);
+}
+.map-wrapper-clean {
+  background: var(--color-card);
+  border-color: var(--color-border);
+  box-shadow: 0 4px 18px -4px rgba(18, 53, 91, 0.08);
+}
+
+input,
+select,
+textarea {
+  caret-color: var(--color-blue);
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* Custom status and badge classes */
+.badge-clean-blue {
+  background-color: #EFF6FF;
+  color: var(--color-blue);
+  border-color: #BFDBFE;
+}
+.badge-clean-green {
+  background-color: var(--color-green-light);
+  color: var(--color-green);
+  border-color: #86EFAC;
+}
+.badge-clean-gray {
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.grade-pill-aplus { background: var(--color-green-light); color: var(--color-green); border-color: #86EFAC; }
+.grade-pill-a { background: #DBEAFE; color: var(--color-blue); border-color: #93C5FD; }
+.grade-pill-aminus { background: #EFF6FF; color: var(--color-navy); border-color: #BFDBFE; }
+.grade-pill-bplus { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+.grade-pill-b { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+.grade-pill-bminus { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+.grade-pill-cplus,
+.grade-pill-c { background: var(--color-bg); color: var(--color-text-secondary); border-color: var(--color-border); }
+.grade-pill-d,
+.grade-pill-f { background: #FFF1F2; color: #BE123C; border-color: #FDA4AF; }
+
+/* Header and footer brand surfaces */
+header.sticky {
+  background: var(--color-navy) !important;
+  border-bottom-color: var(--color-navy) !important;
+}
+header.sticky a,
+header.sticky button { color: #FFFFFF; }
+header.sticky .border-l { border-left-color: rgba(255, 255, 255, 0.22) !important; }
+header.sticky [class*="text-slate-"] {
+  color: #FFFFFF !important;
+}
+header.sticky .bg-blue-50 {
+  background: rgba(37, 99, 235, 0.18) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+header.sticky #mobile-menu-btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+}
+#mobile-nav-menu {
+  background: var(--color-navy) !important;
+  border-top-color: rgba(255, 255, 255, 0.16) !important;
+}
+#mobile-nav-menu a {
+  color: #FFFFFF !important;
+}
+#mobile-nav-menu a:hover {
+  background: var(--color-blue) !important;
+}
+
+footer.bg-\[\#12355B\] {
+  background: var(--color-navy) !important;
+  color: #FFFFFF !important;
+}
+footer.bg-\[\#12355B\] h4,
+footer.bg-\[\#12355B\] strong,
+footer.bg-\[\#12355B\] .text-slate-900,
+footer.bg-\[\#12355B\] .text-slate-800 { color: #FFFFFF !important; }
+footer.bg-\[\#12355B\] p,
+footer.bg-\[\#12355B\] span,
+footer.bg-\[\#12355B\] li,
+footer.bg-\[\#12355B\] .text-slate-600,
+footer.bg-\[\#12355B\] .text-slate-500,
+footer.bg-\[\#12355B\] .text-slate-400 { color: #DCE6F2 !important; }
+footer.bg-\[\#12355B\] a,
+footer.bg-\[\#12355B\] button { color: #FFFFFF !important; }
+footer.bg-\[\#12355B\] a:hover,
+footer.bg-\[\#12355B\] button:hover { color: #93C5FD !important; }
+footer.bg-\[\#12355B\] .bg-slate-50,
+footer.bg-\[\#12355B\] .border-slate-200 {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Custom component color fixes */
+.bg-\[\#12355B\] > .max-w-7xl [class*="text-slate-"] {
+  color: #DCE6F2 !important;
+}
+.edu-pin-badge {
+  background: var(--color-blue) !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35) !important;
+}
+.edu-pin-pulse {
+  background: rgba(37, 99, 235, 0.16) !important;
+}
+.custom-clean-tooltip {
+  background: var(--color-navy) !important;
+}
+.leaflet-tooltip-top:before {
+  border-top-color: var(--color-navy) !important;
+}
+.leaflet-control-zoom a:hover {
+  color: var(--color-blue) !important;
+}
+.att-toggle-btn.active-present {
+  background: var(--color-green) !important;
+  border-color: #15803D !important;
+  box-shadow: 0 1px 3px rgba(22, 163, 74, 0.28) !important;
+}
+.att-toggle-btn.active-late {
+  background: var(--color-orange) !important;
+  border-color: #C2410C !important;
+  box-shadow: 0 1px 3px rgba(249, 115, 22, 0.28) !important;
+}
+.tech-code {
+  background: #EFF6FF;
+  color: var(--color-blue);
+  border-color: #BFDBFE;
+}
+.tech-name { color: var(--color-text) !important; }
+.tech-name-bn,
+.tech-credit { color: var(--color-text-secondary) !important; }
+.tech-credit strong { color: var(--color-text) !important; }
