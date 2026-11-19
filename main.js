@@ -647,15 +647,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 3. Department & Booklist Explorer (Compact Collapsible Accordion)
+  // 3. Department & Booklist Explorer
   // ==========================================
   function initDepartmentExplorer() {
     const reg2022Btn = document.getElementById("reg-2022-btn");
     const reg2016Btn = document.getElementById("reg-2016-btn");
-    const modalReg2022Btn = document.getElementById("modal-reg-2022-btn");
-    const modalReg2016Btn = document.getElementById("modal-reg-2016-btn");
     const deptSearchInput = document.getElementById("dept-search-input");
     const deptSearchClearBtn = document.getElementById("dept-search-clear-btn");
+    const departmentBackBtn = document.getElementById("department-back-btn");
+    const departmentsBrowser = document.getElementById("departments-browser");
+    const departmentDetail = document.getElementById("department-detail");
 
     function setRegulation(reg) {
       AppState.selectedRegulation = reg;
@@ -675,18 +676,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      // Update modal switcher
-      if (modalReg2022Btn && modalReg2016Btn) {
-        if (reg === "2022") {
-          modalReg2022Btn.className = "px-3 py-1 rounded-lg transition-all bg-blue-600 text-white shadow-sm";
-          modalReg2016Btn.className = "px-3 py-1 rounded-lg transition-all text-slate-600 hover:text-slate-900";
-        } else {
-          modalReg2016Btn.className = "px-3 py-1 rounded-lg transition-all bg-blue-600 text-white shadow-sm";
-          modalReg2022Btn.className = "px-3 py-1 rounded-lg transition-all text-slate-600 hover:text-slate-900";
-        }
-      }
-
-      const regBadge = document.getElementById("syllabus-modal-reg-badge");
+      const regBadge = document.getElementById("department-detail-regulation");
       if (regBadge) regBadge.textContent = `${reg} Regulation`;
 
       const curQuery = deptSearchInput ? deptSearchInput.value.trim().toLowerCase() : "";
@@ -697,8 +687,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (reg2022Btn) reg2022Btn.addEventListener("click", () => setRegulation("2022"));
     if (reg2016Btn) reg2016Btn.addEventListener("click", () => setRegulation("2016"));
-    if (modalReg2022Btn) modalReg2022Btn.addEventListener("click", () => setRegulation("2022"));
-    if (modalReg2016Btn) modalReg2016Btn.addEventListener("click", () => setRegulation("2016"));
 
     if (deptSearchInput) {
       deptSearchInput.addEventListener("input", (e) => {
@@ -723,79 +711,31 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // ==========================================
-    // Accordion Expand / Collapse Mechanics
-    // ==========================================
-    const accordionTrigger = document.getElementById("syllabus-accordion-trigger");
-    const accordionBody = document.getElementById("syllabus-accordion-body");
-    const accordionChevron = document.getElementById("syllabus-toggle-chevron");
-    const triggerLabel = document.getElementById("syllabus-trigger-text");
-    const collapseTopBtn = document.getElementById("syllabus-collapse-top-btn");
-    const collapseBottomBtn = document.getElementById("syllabus-collapse-bottom-btn");
-
-    let isSyllabusExpanded = false;
-
-    function expandSyllabus(shouldScroll = false) {
-      isSyllabusExpanded = true;
-      if (accordionBody) accordionBody.classList.add("is-expanded");
-      if (accordionTrigger) accordionTrigger.setAttribute("aria-expanded", "true");
-      if (accordionChevron) accordionChevron.classList.add("rotate-chevron-expanded");
-      if (triggerLabel) triggerLabel.textContent = "Collapse";
-
-      if (shouldScroll) {
-        setTimeout(() => {
-          const section = document.getElementById("departments-section");
-          if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 80);
-      }
-    }
-
-    function collapseSyllabus(shouldScroll = false) {
-      isSyllabusExpanded = false;
-      if (accordionBody) accordionBody.classList.remove("is-expanded");
-      if (accordionTrigger) accordionTrigger.setAttribute("aria-expanded", "false");
-      if (accordionChevron) accordionChevron.classList.remove("rotate-chevron-expanded");
-      if (triggerLabel) triggerLabel.textContent = "Explore Syllabi";
-
-      if (shouldScroll && accordionTrigger) {
-        accordionTrigger.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-    }
-
-    function toggleSyllabus() {
-      if (isSyllabusExpanded) {
-        collapseSyllabus();
-      } else {
-        expandSyllabus();
-      }
-    }
-
-    if (accordionTrigger) {
-      accordionTrigger.addEventListener("click", toggleSyllabus);
-    }
-
-    if (collapseTopBtn) {
-      collapseTopBtn.addEventListener("click", () => collapseSyllabus());
-    }
-
-    if (collapseBottomBtn) {
-      collapseBottomBtn.addEventListener("click", () => collapseSyllabus(true));
-    }
-
-    // Auto-expand if user navigates to #departments-section via nav links
-    document.querySelectorAll('a[href^="#departments-section"]').forEach((link) => {
-      link.addEventListener("click", () => {
-        expandSyllabus(true);
+    if (departmentBackBtn) {
+      departmentBackBtn.addEventListener("click", () => {
+        if (departmentDetail) departmentDetail.classList.add("hidden");
+        if (departmentsBrowser) departmentsBrowser.classList.remove("hidden");
+        if (deptSearchInput) deptSearchInput.focus({ preventScroll: true });
       });
-    });
-
-    // Auto-expand if URL has hash #departments-section on load
-    if (window.location.hash === "#departments-section") {
-      expandSyllabus(true);
     }
 
-    // Initial render of department cards (ready when expanded)
     renderDepartmentCards();
+  }
+
+  function openDepartmentDetail(deptId) {
+    const dept = TECHNOLOGIES_DATA.find((item) => item.id === deptId);
+    if (!dept) return;
+
+    AppState.selectedDepartment = deptId;
+    AppState.selectedSemester = 1;
+    document.getElementById("department-detail-title").textContent = dept.name;
+    document.getElementById("department-detail-bn").textContent = dept.bn_name;
+    document.getElementById("department-detail-regulation").textContent = `${AppState.selectedRegulation} Regulation`;
+    document.getElementById("departments-browser").classList.add("hidden");
+    document.getElementById("department-detail").classList.remove("hidden");
+
+    renderSemesterButtons();
+    renderSemesterSubjectList();
   }
 
   function renderDepartmentCards(searchQuery = "") {
@@ -814,18 +754,19 @@ document.addEventListener("DOMContentLoaded", () => {
       if (searchQuery) {
         countBadge.textContent = `Showing ${filtered.length} of ${TECHNOLOGIES_DATA.length} Technologies for "${searchQuery}"`;
       } else {
-        countBadge.textContent = `Showing all ${TECHNOLOGIES_DATA.length} BTEB Technical Departments`;
+        countBadge.textContent = `Showing all ${TECHNOLOGIES_DATA.length} BTEB Technologies`;
       }
     }
 
     if (filtered.length === 0) {
       deptsGrid.innerHTML = `
-        <div class="col-span-full py-10 text-center text-slate-500">
+        <div class="technology-empty-state">
           <i data-lucide="search" class="w-8 h-8 mx-auto text-slate-300 mb-2"></i>
-          <p class="text-xs font-semibold text-slate-700">No BTEB technology found matching "${searchQuery}"</p>
+          <p class="text-xs font-semibold text-slate-700"></p>
           <button type="button" id="btn-clear-search-empty" class="mt-2 text-xs text-blue-600 hover:underline font-medium">Clear search filter</button>
         </div>
       `;
+      deptsGrid.querySelector("p").textContent = `No BTEB technology found matching "${searchQuery}"`;
       const btnClear = document.getElementById("btn-clear-search-empty");
       if (btnClear) {
         btnClear.addEventListener("click", () => {
@@ -844,33 +785,15 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((d) => {
         const totalCred = AppState.selectedRegulation === "2022" ? d.totalCredits2022 : d.totalCredits2016;
         return `
-        <div class="tech-card-compact p-4 flex flex-col justify-between group" data-dept-id="${d.id}">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                ${d.short}
-              </span>
-              <span class="text-[11px] font-medium text-slate-500">
-                <strong class="font-mono text-slate-800">${totalCred}</strong> Credits
-              </span>
-            </div>
-
-            <h3 class="font-bold text-sm sm:text-base text-slate-900 group-hover:text-blue-600 transition-colors leading-snug">
-              ${d.name}
-            </h3>
-            <p class="text-[11px] text-slate-500 font-bengali mt-0.5">${d.bn_name}</p>
-            <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">${d.description}</p>
-          </div>
-
-          <div class="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="text-slate-500 font-medium text-[11px] flex items-center gap-1">
-              <i data-lucide="layers" class="w-3.5 h-3.5 text-slate-400"></i> 8 Semesters
-            </span>
-            <span class="text-blue-600 font-bold text-xs flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-              View Booklist &rarr;
-            </span>
-          </div>
-        </div>
+        <button type="button" class="tech-card-compact group" data-dept-id="${d.id}">
+          <span class="flex items-center justify-between gap-2">
+            <span class="tech-code">${d.short}</span>
+            <span class="tech-credit"><strong>${totalCred}</strong> cr</span>
+          </span>
+          <span class="tech-name">${d.name}</span>
+          <span class="tech-name-bn">${d.bn_name}</span>
+          <span class="tech-open">View syllabus <span aria-hidden="true">&rarr;</span></span>
+        </button>
       `;
       })
       .join("");
@@ -880,57 +803,14 @@ document.addEventListener("DOMContentLoaded", () => {
     deptsGrid.querySelectorAll("[data-dept-id]").forEach((card) => {
       card.addEventListener("click", () => {
         const deptId = card.dataset.deptId;
-        openSyllabusModal(deptId);
+        openDepartmentDetail(deptId);
       });
     });
   }
 
   // ==========================================
-  // 4. Semester Selector & Booklist Modal
+  // 4. Semester Selector & Booklist Detail
   // ==========================================
-  const syllabusModal = document.getElementById("syllabus-modal");
-  const syllabusModalBackdrop = document.getElementById("syllabus-modal-backdrop");
-  const syllabusModalCloseBtn = document.getElementById("syllabus-modal-close-btn");
-
-  function openSyllabusModal(deptId) {
-    AppState.selectedDepartment = deptId;
-    AppState.selectedSemester = 1;
-
-    const dept = TECHNOLOGIES_DATA.find((d) => d.id === deptId) || TECHNOLOGIES_DATA[0];
-
-    document.getElementById("syllabus-modal-dept-title").textContent = dept.name;
-    document.getElementById("syllabus-modal-dept-bn").textContent = dept.bn_name;
-    
-    const regBadge = document.getElementById("syllabus-modal-reg-badge");
-    if (regBadge) regBadge.textContent = `${AppState.selectedRegulation} Regulation`;
-
-    const modalReg2022Btn = document.getElementById("modal-reg-2022-btn");
-    const modalReg2016Btn = document.getElementById("modal-reg-2016-btn");
-    if (modalReg2022Btn && modalReg2016Btn) {
-      if (AppState.selectedRegulation === "2022") {
-        modalReg2022Btn.className = "px-3 py-1 rounded-lg transition-all bg-blue-600 text-white shadow-sm";
-        modalReg2016Btn.className = "px-3 py-1 rounded-lg transition-all text-slate-600 hover:text-slate-900";
-      } else {
-        modalReg2016Btn.className = "px-3 py-1 rounded-lg transition-all bg-blue-600 text-white shadow-sm";
-        modalReg2022Btn.className = "px-3 py-1 rounded-lg transition-all text-slate-600 hover:text-slate-900";
-      }
-    }
-
-    renderSemesterButtons();
-    renderSemesterSubjectList();
-
-    if (syllabusModal) syllabusModal.classList.remove("hidden");
-    if (syllabusModalBackdrop) syllabusModalBackdrop.classList.remove("hidden");
-  }
-
-  function closeSyllabusModal() {
-    if (syllabusModal) syllabusModal.classList.add("hidden");
-    if (syllabusModalBackdrop) syllabusModalBackdrop.classList.add("hidden");
-  }
-
-  if (syllabusModalCloseBtn) syllabusModalCloseBtn.addEventListener("click", closeSyllabusModal);
-  if (syllabusModalBackdrop) syllabusModalBackdrop.addEventListener("click", closeSyllabusModal);
-
   function renderSemesterButtons() {
     const container = document.getElementById("syllabus-semester-selector");
     if (!container) return;
