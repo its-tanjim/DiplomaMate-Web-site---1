@@ -33,9 +33,69 @@ body {
   font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
   line-height: 1.6;
+}
+
+html {
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body,
+button,
+a,
+p,
+span,
+label,
+th,
+td {
+  overflow-wrap: anywhere;
+}
+
+#bangladesh-map {
+  height: clamp(24rem, 65vh, 37.5rem);
+}
+
+#college-drawer {
+  width: min(100%, 31.25rem);
+  max-height: 100vh;
+  max-height: 100dvh;
+}
+
+div[id$="-modal"] {
+  width: min(calc(100% - 2rem), 100%);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-x: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#printable-result-doc,
+#printable-attendance-doc {
+  overflow-x: auto;
+}
+
+#toast-container {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(calc(100vw - 2rem), 24rem);
 }
 
 /* Custom Scrollbar */
@@ -458,6 +518,97 @@ body {
 
 .semester-selector .semester-btn {
   flex: 0 0 auto;
+}
+
+@media (max-width: 639px) {
+  .map-wrapper-clean {
+    border-radius: 14px;
+  }
+
+  #map-drone-hud {
+    width: calc(100% - 1rem);
+  }
+
+  #map-drone-hud > div {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #notice-section .notice-tab-btn {
+    white-space: nowrap;
+  }
+
+  #cgpa-calculator-section .edu-card {
+    padding: 1rem;
+  }
+
+  #cgpa-calculator-section .edu-card > div:first-child {
+    flex-wrap: wrap;
+  }
+
+  #cgpa-calculator-section .edu-card > div:last-child {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  #cgpa-calculator-section .edu-card > div:last-child button {
+    flex: 1 1 10rem;
+    justify-content: center;
+  }
+
+  #attendance-portal-section .edu-card {
+    padding: 1rem;
+  }
+
+  #attendance-portal-section h4 {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  #attendance-portal-section .p-4.rounded-2xl.bg-slate-50 {
+    align-items: flex-start;
+  }
+
+  #attendance-portal-section .p-4.rounded-2xl.bg-slate-50 > div:last-child {
+    flex-wrap: wrap;
+  }
+
+  #mobile-app-section .edu-card {
+    padding: 1.25rem;
+  }
+
+  footer .pt-8.border-t {
+    align-items: flex-start;
+  }
+
+  footer .pt-8.border-t > div:last-child {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 374px) {
+  #departments-section .edu-card {
+    padding: 0.75rem;
+  }
+
+  #departments-section .tech-card-compact {
+    padding: 0.625rem;
+  }
+
+  #departments-section .tech-name {
+    font-size: 11px;
+  }
+
+  #result-search-form > div:last-child {
+    flex-wrap: wrap;
+  }
+
+  #result-search-form > div:last-child button {
+    flex: 1 1 8rem;
+  }
 }
 
 /* Toast Notifications */
