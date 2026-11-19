@@ -847,7 +847,10 @@ a:focus-visible {
 
 /* Header and footer brand surfaces */
 header.sticky {
-  background: var(--color-card) !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: var(--color-navy) !important;
   border-bottom-color: var(--color-border) !important;
 }
 header.sticky .border-l {
